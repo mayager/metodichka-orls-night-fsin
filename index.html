@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#06141a" />
+  <title>ОРЛС | ФСИН</title>
+  <style>
+    :root {
+      --bg: #06141a;
+      --bg-2: #0a1f26;
+      --surface: #0e2730;
+      --surface-2: #13343f;
+      --border: #1f4a55;
+      --border-soft: #173a44;
+      --text: #e8f6f8;
+      --muted: #8fb5bd;
+      --turq: #2ee6c5;
+      --turq-2: #7ff5e2;
+      --orange: #ff8a3d;
+      --orange-2: #ffb26b;
+      --gold: #ffd166;
+      --red: #ff6b6b;
+      --yellow: #ffd166;
+      --green: #6ee7a8;
+      --radius: 16px;
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 520px at 88% -10%, rgba(46, 230, 197, 0.18), transparent 62%),
+        radial-gradient(700px 420px at 0% 0%, rgba(255, 138, 61, 0.16), transparent 58%),
+        radial-gradient(600px 380px at 50% 110%, rgba(127, 245, 226, 0.08), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 10% 18%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.6px 1.6px at 80% 12%, rgba(127,245,226,0.75), transparent),
+        radial-gradient(1.8px 1.8px at 34% 60%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1.5px 1.5px at 66% 76%, rgba(255,178,107,0.7), transparent),
+        radial-gradient(1.7px 1.7px at 90% 54%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.4px 1.4px at 48% 26%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1.6px 1.6px at 22% 82%, rgba(127,245,226,0.55), transparent);
+      opacity: 0.9;
+      z-index: 0;
+      animation: snow 18s linear infinite;
+    }
+
+    @keyframes snow {
+      0%   { transform: translateY(-8px); }
+      50%  { transform: translateY(6px); }
+      100% { transform: translateY(-8px); }
+    }
+
+    .tree-decor {
+      position: fixed;
+      right: 6px;
+      bottom: 6px;
+      font-size: 1.7rem;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 0 8px rgba(46, 230, 197, 0.35));
+    }
+
+    .tree-decor.second {
+      left: 6px;
+      right: auto;
+      top: 120px;
+      bottom: auto;
+      font-size: 1.35rem;
+      opacity: 0.28;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 20, 26, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-soft);
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      will-change: transform;
+    }
+
+    header.hide {
+      transform: translateY(-105%);
+      opacity: 0;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--orange); }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      transition: all 0.18s;
+    }
+
+    nav a:hover {
+      color: #fff;
+      background: var(--surface-2);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(19, 52, 63, 0.96), rgba(8, 24, 30, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(127, 245, 226, 0.06) 50%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 138, 61, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(46, 230, 197, 0.12);
+      color: var(--turq-2);
+      border: 1px solid rgba(46, 230, 197, 0.38);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      box-shadow: 0 0 18px rgba(46, 230, 197, 0.15);
+    }
+
+    .hero h1 {
+      font-size: 2.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+      letter-spacing: 0.3px;
+      text-shadow: 0 2px 18px rgba(46, 230, 197, 0.18);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 560px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #051117;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--turq);
+      box-shadow: 0 0 0 3px rgba(46, 230, 197, 0.15), 0 0 22px rgba(46, 230, 197, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    section {
+      margin-top: 40px;
+      scroll-margin-top: 70px;
+      animation: fadeUp 0.55s ease both;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 22px;
+      background: linear-gradient(180deg, var(--turq), var(--orange));
+      border-radius: 3px;
+      box-shadow: 0 0 12px rgba(46, 230, 197, 0.35);
+    }
+
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .task-card {
+      background: linear-gradient(160deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .task-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--turq);
+      box-shadow: 0 8px 24px rgba(46, 230, 197, 0.12);
+    }
+
+    .task-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--orange);
+      margin-bottom: 6px;
+      text-shadow: 0 0 14px rgba(255, 138, 61, 0.35);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(46, 230, 197, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .card h3 {
+      color: #fff;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .zone-red { color: var(--red); font-weight: 700; }
+    .zone-yellow { color: var(--yellow); font-weight: 700; }
+    .zone-green { color: var(--green); font-weight: 700; }
+
+    details.lecture-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    details.lecture-item[open] {
+      border-color: var(--turq);
+      box-shadow: 0 0 0 1px rgba(46, 230, 197, 0.15), var(--shadow);
+    }
+
+    details.lecture-item summary {
+      list-style: none;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      transition: background 0.18s;
+    }
+
+    details.lecture-item summary:hover {
+      background: var(--surface-2);
+    }
+
+    details.lecture-item summary::-webkit-details-marker { display: none; }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .chevron {
+      color: var(--turq);
+      transition: transform 0.2s;
+      font-size: 0.8rem;
+    }
+
+    details.lecture-item[open] .chevron { transform: rotate(90deg); }
+
+    .lecture-body {
+      padding: 14px 16px 18px;
+      border-top: 1px solid var(--border-soft);
+      background: #081820;
+    }
+
+    .lecture-body p {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .lecture-body p + p { margin-top: 6px; }
+
+    /* Выделение Лекции №4 и №5 */
+    details.lecture-item.highlight-lecture {
+      border-color: var(--orange) !important;
+      background: linear-gradient(160deg, rgba(255, 138, 61, 0.10), var(--surface)) !important;
+      box-shadow: 0 0 0 1px rgba(255, 138, 61, 0.25), 0 8px 24px rgba(255, 138, 61, 0.12) !important;
+    }
+
+    details.lecture-item.highlight-lecture summary {
+      color: var(--orange-2) !important;
+      background: linear-gradient(90deg, rgba(255, 138, 61, 0.16), transparent) !important;
+    }
+
+    details.lecture-item.highlight-lecture .chevron {
+      color: var(--orange) !important;
+      filter: drop-shadow(0 0 6px rgba(255, 138, 61, 0.6));
+    }
+
+    details.lecture-item.highlight-lecture[open] {
+      border-color: var(--orange-2) !important;
+      box-shadow: 0 0 0 1px rgba(255, 138, 61, 0.35), 0 10px 28px rgba(255, 138, 61, 0.18) !important;
+    }
+
+    .pretty-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pretty-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .pretty-item:hover {
+      border-color: var(--turq);
+      transform: translateX(2px);
+      box-shadow: 0 4px 16px rgba(46, 230, 197, 0.08);
+    }
+
+    .pretty-num {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #051117;
+      background: linear-gradient(135deg, var(--turq), var(--turq-2));
+      box-shadow: 0 4px 12px rgba(46, 230, 197, 0.25);
+      margin-top: 1px;
+    }
+
+    .pretty-item.orange .pretty-num {
+      background: linear-gradient(135deg, var(--orange), var(--orange-2));
+      box-shadow: 0 4px 12px rgba(255, 138, 61, 0.25);
+    }
+
+    .pretty-text {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .req-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .req-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.93rem;
+      transition: border-color 0.2s;
+    }
+
+    .req-item:hover { border-color: var(--orange); }
+
+    .req-mark {
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: #051117;
+      background: var(--orange);
+      margin-top: 2px;
+    }
+
+    .stage-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--turq-2);
+      margin: 18px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-title::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 10px rgba(255, 138, 61, 0.6);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 26px 18px 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: linear-gradient(180deg, #041016, #02090d);
+      position: relative;
+      z-index: 1;
+    }
+
+    footer strong { color: var(--orange); }
+
+    .credits {
+      margin-top: 14px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .credits .credits-title {
+      color: var(--turq-2);
+      font-weight: 700;
+      margin-bottom: 2px;
+      letter-spacing: 0.3px;
+    }
+
+    .credits span b {
+      color: var(--orange-2);
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container { padding: 9px 12px; gap: 6px; }
+      .brand { font-size: 0.95rem; }
+      nav { gap: 4px; }
+      nav a { font-size: 0.78rem; padding: 5px 8px; }
+
+      main { padding: 14px 10px 44px; }
+
+      .hero { padding: 18px 14px; margin-bottom: 20px; border-radius: 15px; }
+      .hero h1 { font-size: 1.45rem; }
+      .hero p { font-size: 0.86rem; margin-bottom: 14px; }
+
+      .badge { font-size: 0.72rem; padding: 3px 9px; }
+
+      .search-box input { font-size: 0.86rem; padding: 10px 12px 10px 34px; }
+      .search-icon { font-size: 0.82rem; left: 11px; }
+
+      .section-title { font-size: 1.15rem; margin-bottom: 12px; padding-bottom: 7px; }
+      .section-title::before { height: 18px; width: 4px; }
+
+      .card { padding: 13px; margin-bottom: 10px; border-radius: 12px; }
+      .card h3 { font-size: 0.95rem; margin-bottom: 8px; }
+
+      .task-card { padding: 14px; }
+      .task-num { font-size: 1.15rem; }
+
+      details.lecture-item { border-radius: 12px; margin-bottom: 8px; }
+      details.lecture-item summary { padding: 11px 12px; font-size: 0.88rem; }
+      .lecture-body { padding: 11px 12px 14px; }
+
+      .lecture-body p { font-size: 0.86rem; line-height: 1.45; }
+
+      .pretty-item { padding: 10px 11px; gap: 10px; }
+      .pretty-num { width: 24px; height: 24px; flex-basis: 24px; font-size: 0.78rem; border-radius: 7px; }
+      .pretty-text { font-size: 0.84rem; }
+
+      .req-item { padding: 9px 10px; font-size: 0.84rem; }
+      .stage-title { font-size: 0.9rem; }
+
+      .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+
+      .tasks-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+
+      footer { font-size: 0.8rem; padding: 18px 12px; }
+      .credits { font-size: 0.78rem; }
+
+      .tree-decor { font-size: 1.3rem; opacity: 0.3; }
+      .tree-decor.second { font-size: 1.05rem; }
+    }
+
+    @media (max-width: 380px) {
+      .tasks-grid { grid-template-columns: 1fr; }
+      nav a { font-size: 0.74rem; padding: 4px 7px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tree-decor">🎄</div>
+  <div class="tree-decor second">❄️</div>
+
+  <header id="topHeader">
+    <div class="nav-container">
+      <a href="#top" class="brand">ОРЛС <span>· ФСИН</span></a>
+      <nav>
+        <a href="#top">Главная</a>
+        <a href="#exam">БЭ</a>
+        <a href="#lectures">Лекции</a>
+        <a href="#psychotest">Психотест</a>
+        <a href="#interview">Собеседование</a>
+        <a href="https://vk.ru/sake_ht56" target="_blank" rel="noopener noreferrer">Ошибка?</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="badge">ФКУ «ИК №3»</div>
+      <h1>ОРЛС ФСИН</h1>
+      <p>Методичка отдела по работе с личным составом: экзамены, законодательство, лекции, тренировки, психологическое тестирование и собеседование.</p>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Поиск по вопросам, статьям, лекциям..." />
+      </div>
+    </div>
+
+    <section id="tasks">
+      <h2 class="section-title">Основные задачи ОРЛС</h2>
+      <div class="tasks-grid">
+        <div class="task-card searchable">
+          <div class="task-num">01</div>
+          <p>Надзор за осуждёнными на территории ФКУ «ИК №3».</p>
+        </div>
+        <div class="task-card searchable">
+          <div class="task-num">02</div>
+          <p>Пресечение нарушений со стороны осуждённых.</p>
+        </div>
+        <div class="task-card searchable">
+          <div class="task-num">03</div>
+          <p>Обучение состава ФСИН.</p>
+        </div>
+        <div class="task-card searchable">
+          <div class="task-num">04</div>
+          <p>Проведение лекций и экзаменов ОПП.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="exam">
+      <h2 class="section-title">Вопросы на экзаменах</h2>
+
+      <details class="lecture-item searchable">
+        <summary>
+          <span class="summary-left">
+            <span class="chevron">▶</span>
+            Практический экзамен (БЭ)
+          </span>
+        </summary>
+
+        <div class="lecture-body">
+          <div class="card searchable">
+            <h3>Основные 15 вопросов на БЭ</h3>
+            <div class="pretty-list">
+              <div class="pretty-item"><span class="pretty-num">1</span><span class="pretty-text">Какова основная задача уголовно-исполнительной системы?</span></div>
+              <div class="pretty-item"><span class="pretty-num">2</span><span class="pretty-text">Каким законом регулируется деятельность уголовно-исполнительной системы?</span></div>
+              <div class="pretty-item"><span class="pretty-num">3</span><span class="pretty-text">Какие основные обязанности возлагаются на сотрудника УФСИН?</span></div>
+              <div class="pretty-item"><span class="pretty-num">4</span><span class="pretty-text">В каких случаях сотрудник вправе применять физическую силу?</span></div>
+              <div class="pretty-item"><span class="pretty-num">5</span><span class="pretty-text">Как должен вести себя сотрудник УФСИН при общении с осуждёнными?</span></div>
+              <div class="pretty-item"><span class="pretty-num">6</span><span class="pretty-text">Какие действия должен предпринять сотрудник, если обнаружил нарушение со стороны коллеги?</span></div>
+              <div class="pretty-item"><span class="pretty-num">7</span><span class="pretty-text">Как должен действовать сотрудник при возникновении драки между осуждёнными?</span></div>
+              <div class="pretty-item"><span class="pretty-num">8</span><span class="pretty-text">Осуждённый отказывается выполнять законное требование сотрудника. Каковы дальнейшие действия?</span></div>
+              <div class="pretty-item"><span class="pretty-num">9</span><span class="pretty-text">Осуждённый оскорбляет сотрудника и провоцирует конфликт. Как реагировать?</span></div>
+              <div class="pretty-item"><span class="pretty-num">10</span><span class="pretty-text">Каким законом регулируется привлечение к ответственности осуждённых?</span></div>
+              <div class="pretty-item"><span class="pretty-num">11</span><span class="pretty-text">Что такое презумпция невиновности?</span></div>
+              <div class="pretty-item"><span class="pretty-num">12</span><span class="pretty-text">Как должен представляться сотрудник УИС?</span></div>
+              <div class="pretty-item"><span class="pretty-num">13</span><span class="pretty-text">Какие действия при обнаружении гражданского лица на территории красной зоны?</span></div>
+              <div class="pretty-item"><span class="pretty-num">14</span><span class="pretty-text">Разрешено ли находиться на территории жёлтой зоны лицам, недавно освободившимся из мест лишения свободы?</span></div>
+              <div class="pretty-item"><span class="pretty-num">15</span><span class="pretty-text">Как вы поступите, если незнакомый вам сотрудник отдаст приказ покинуть пост "Люк"?</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card searchable">
+              <h3 style="text-align:center;">Внутренний устав</h3>
+              <div class="pretty-list">
+                <div class="pretty-item"><span class="pretty-num">2.11</span><span class="pretty-text">Сотрудник обязан представиться и по требованию задержанного предъявить удостоверение.</span></div>
+                <div class="pretty-item"><span class="pretty-num">3.12</span><span class="pretty-text">Запрещено выдавать розыск заключённым.</span></div>
+                <div class="pretty-item"><span class="pretty-num">3.1</span><span class="pretty-text">Запрещено нарушать законодательство.</span></div>
+                <div class="pretty-item"><span class="pretty-num">3.7</span><span class="pretty-text">Запрещено проявлять неадекватное/неподобающее поведение.</span></div>
+                <div class="pretty-item"><span class="pretty-num">4.4</span><span class="pretty-text">Запрещено игнорировать рацию.</span></div>
+                <div class="pretty-item"><span class="pretty-num">6.5</span><span class="pretty-text">Запрещено заниматься личными делами в рабочее время.</span></div>
+                <div class="pretty-item"><span class="pretty-num">8.5</span><span class="pretty-text">Запрещено разговаривать, пользоваться чем-либо в строю.</span></div>
+              </div>
+            </div>
+
+            <div class="card searchable">
+              <h3 style="text-align:center;">Уголовный кодекс</h3>
+              <div class="pretty-list">
+                <div class="pretty-item orange"><span class="pretty-num">1/2</span><span class="pretty-text"><b>Разница между 1 и 2 ст:</b> 1 — умышленное причинение тяжкого вреда здоровью (включая убийство / нокаут), 2 — покушение на убийство.</span></div>
+                <div class="pretty-item orange"><span class="pretty-num">8/10</span><span class="pretty-text"><b>Разница между 8 и 10 ст:</b> 8 — кража (тайное хищение без насилия), 10 — разбой (нападение с насилием или угрозой).</span></div>
+                <div class="pretty-item orange"><span class="pretty-num">6/12</span><span class="pretty-text"><b>Разница между 6 и 12 ст:</b> 6 — похищение человека, 12 — захват заложника.</span></div>
+                <div class="pretty-item orange"><span class="pretty-num">18</span><span class="pretty-text">Незаконное проникновение на охраняемый объект — <b>ст. 18</b>.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="card searchable">
+              <h3 style="text-align:center;">ФЗ об УИС</h3>
+              <div class="pretty-list">
+                <div class="pretty-item"><span class="pretty-num">4</span><span class="pretty-text">Обязанности сотрудника ФСИН — ст. 4.</span></div>
+                <div class="pretty-item"><span class="pretty-num">6</span><span class="pretty-text">Личный досмотр и обыск осуждённых — Гл. 2, ст. 6, ч. 1, п. 4.</span></div>
+                <div class="pretty-item"><span class="pretty-num">7</span><span class="pretty-text">Применение всех стадий силы — Гл. 3, ст. 7, ч. 1.</span></div>
+                <div class="pretty-item"><span class="pretty-num">12</span><span class="pretty-text">Задержание всех — Гл. 4, ст. 12, ч. 2.</span></div>
+                <div class="pretty-item"><span class="pretty-num">6.1</span><span class="pretty-text">Задержание осуждённых — Гл. 2, ст. 6, ч. 1, п. 3.</span></div>
+              </div>
+            </div>
+
+            <div class="card searchable">
+              <h3 style="text-align:center;">ФЗ о служ. и охр. территориях</h3>
+              <div class="pretty-list">
+                <div class="pretty-item"><span class="pretty-num">11</span><span class="pretty-text">Территория ФСИН — ст. 11.</span></div>
+                <div class="pretty-item"><span class="pretty-num">Зон</span><span class="pretty-text">Территории: <span class="zone-red">красная</span>, <span class="zone-yellow">жёлтая</span>, <span class="zone-green">зелёная</span>.</span></div>
+                <div class="pretty-item"><span class="pretty-num">13.1</span><span class="pretty-text">Основание для покидания <span class="zone-yellow">жёлтой</span> зоны — ст. 13, ч. 1, п. 2.</span></div>
+                <div class="pretty-item"><span class="pretty-num">13.3</span><span class="pretty-text">Основание для задержания на <span class="zone-red">красной</span> зоне — ст. 13, ч. 3, п. 2.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="lecture-item searchable">
+        <summary>
+          <span class="summary-left">
+            <span class="chevron">▶</span>
+            Практический экзамен (ПЭ)
+          </span>
+        </summary>
+
+        <div class="lecture-body">
+          <div class="grid-2">
+            <div class="card searchable">
+              <h3>Порядок проведения и основные правила ПЭ</h3>
+              <div class="pretty-list">
+                <div class="pretty-item"><span class="pretty-num">1</span><span class="pretty-text"><b>Представление:</b> заключённым представляться не обязательно; обязательно только при задержании гражданских лиц и вне территории ИК (ВУ 2.11).</span></div>
+                <div class="pretty-item"><span class="pretty-num">2</span><span class="pretty-text"><b>Миранда и протокол:</b> не зачитываются и не составляются.</span></div>
+                <div class="pretty-item"><span class="pretty-num">3</span><span class="pretty-text"><b>Формулировка обвинения:</b> сотрудники не обвиняют и не возбуждают дело, а вменяют статьи (например, ст. 5, 11, 15 КоТП).</span></div>
+                <div class="pretty-item"><span class="pretty-num">4</span><span class="pretty-text"><b>Личный досмотр осуждённых:</b> Гл. 2, ст. 6, ч. 1, п. 4 ФЗ об УИС.</span></div>
+              </div>
+            </div>
+
+            <div class="card searchable">
+              <h3>Алгоритм при задержании заключённого</h3>
+              <div class="pretty-list">
+                <div class="pretty-item orange"><span class="pretty-num">1</span><span class="pretty-text">Пресечь правонарушение и применить спецсредства/силу (Гл. 3, ст. 7, ч. 1 ФЗ об УИС).</span></div>
+                <div class="pretty-item orange"><span class="pretty-num">2</span><span class="pretty-text">Надеть наручники, разъяснить причину задержания и вменяемую статью.</span></div>
+                <div class="pretty-item orange"><span class="pretty-num">3</span><span class="pretty-text">Представиться и показать удостоверение по просьбе задержанного.</span></div>
+                <div class="pretty-item orange"><span class="pretty-num">4</span><span class="pretty-text">Провести личный досмотр (изъять запрещённые предметы).</span></div>
+                <div class="pretty-item orange"><span class="pretty-num">5</span><span class="pretty-text">Увеличить срок или конвоировать в карцер.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="lectures">
+      <h2 class="section-title">Лекции и тренировки</h2>
+
+      <details class="lecture-item searchable">
+        <summary>
+          <span class="summary-left">
+            <span class="chevron">▶</span>
+            Материалы лекций
+          </span>
+        </summary>
+
+        <div class="lecture-body">
+          <details class="lecture-item searchable">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Лекция №1 «Законодательство НО»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <p>Сейчас я проведу Вам лекцию на тему «Законодательство Нижегородской области».</p>
+                <p>Нормативно-правовой акт (НПА) — официальный документ, устанавливающий обязательные правила, права, обязанности и полномочия. НПА делятся на два вида:</p>
+                <p>— Общее законодательство: распространяется на всех соответствующих субъектов государства.</p>
+                <p>— Региональное законодательство: действует на территории конкретного субъекта, в нашем случае Нижегородской области.</p>
+                <p>Региональное законодательство не должно противоречить федеральному.</p>
+                <p>Иерархия НПА:</p>
+                <p>1. Конституция.</p>
+                <p>2. Федеральные законы и кодексы.</p>
+                <p>3. Федеральные постановления.</p>
+                <p>4. Законы субъекта.</p>
+                <p>5. Акты управления (уставы, положения, приказы и распоряжения).</p>
+                <p>Нижестоящие акты не должны противоречить вышестоящим.</p>
+                <p>В деятельности сотрудника УИС используются:</p>
+                <p>1. ФЗ «Об уголовно-исполнительной системе» — деятельность УИС, обязанности и полномочия, меры принуждения, порядок задержания.</p>
+                <p>2. Кодекс о тюремных правонарушениях (КоТП) — нарушения осуждённых и дисциплинарные взыскания.</p>
+                <p>3. Кодекс об условно-досрочном освобождении (УДО) — виды поощрений и условия сокращения срока.</p>
+                <p>4. Внутренний устав УФСИН — обязанности, дисциплина, запреты, рация, транспорт, рабочее время, построение.</p>
+                <p>Сотрудник УФСИН обязан:</p>
+                <p>— Соблюдать Конституцию, федеральные законы и внутренние уставы.</p>
+                <p>— Уважать права и свободы граждан и осуждённых.</p>
+                <p>— Соблюдать презумпцию невиновности.</p>
+                <p>— Выполнять законные распоряжения руководства.</p>
+                <p>— Соблюдать субординацию.</p>
+                <p>— Фиксировать нарушения на нагрудную видеокамеру.</p>
+                <p>— Представляться при обращении к гражданам и по требованию предъявлять удостоверение.</p>
+                <p>При выявлении нарушения со стороны коллеги — доложить вышестоящему начальству.</p>
+                <p>Сотрудник несёт ответственность за свои действия и не вправе оправдывать незаконные поступки приказами руководства.</p>
+                <p>Порядок применения мер государственного принуждения — глава 3 ФЗ «Об УИС»:</p>
+                <p>— Статья 8: физическая сила.</p>
+                <p>— Статья 9: специальные средства.</p>
+                <p>— Статья 10: огнестрельное оружие.</p>
+                <p>— Статья 11: гарантии личной безопасности вооружённого сотрудника.</p>
+                <p>Меры принуждения допускаются только при наличии оснований, предусмотренных законом. Порядок задержания — статья 12.</p>
+                <p>Территориальное устройство колонии «Кресты». Согласно ст. 11 ФЗ о служебных и охраняемых территориях, колония делится на три зоны:</p>
+                <p>— Красная зона: территория с ограниченным доступом для посторонних.</p>
+                <p>— Жёлтая зона: зона служебного проезда с ограниченным перечнем допущенных лиц.</p>
+                <p>— Зелёная зона: территория, свободная для передвижения.</p>
+                <p>Основные положения:</p>
+                <p>— Статья 12: посещение территорий и обязанности находящихся на них лиц.</p>
+                <p>— Статья 13: полномочия сотрудников при обнаружении посторонних.</p>
+                <p>— Статья 14: пропускной режим и порядок допуска.</p>
+                <p>Каждый сотрудник УФСИН обязан знать законодательство и уметь пользоваться нормативными документами.</p>
+                <p>При служебной ситуации: определить нормативный акт, найти главу и статью, изучить содержание и действовать в рамках полномочий.</p>
+                <p>Помните: знание законодательства — основа грамотной и законной службы в УФСИН.</p>
+                <p>На этом наша лекция подошла к концу.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="lecture-item searchable">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Лекция №2 «Взыскания и поощрения осужденных»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <p>Сейчас я проведу Вам лекцию на тему «Взыскания и поощрения осужденных».</p>
+                <p>Начнем с того, что такое взыскание и что такое поощрение.</p>
+                <p>Взыскание — мера пресечения, которую применяют сотрудники в отношении нарушителей.</p>
+                <p>Поощрение — мера благодарности, которую применяют сотрудники в отношении осуждённых с хорошим/адекватным поведением или активным участием в мероприятиях.</p>
+                <p>Виды взысканий:</p>
+                <p>— Увеличение срока отбывания наказания на 1 месяц;</p>
+                <p>— Увеличение срока отбывания наказания на 2 месяца;</p>
+                <p>— Увеличение срока отбывания наказания на 3 месяца;</p>
+                <p>— Изоляция в карцере.</p>
+                <p>Виды поощрений:</p>
+                <p>— Устная благодарность;</p>
+                <p>— Внеочередная прогулка / выход на работу;</p>
+                <p>— Уменьшение срока заключения от 1 до 3 месяцев лишения свободы.</p>
+                <p>Взыскания применяются согласно приложению №1 к ФЗ об УИС — КоТП; поощрения — приложение №2 — УДО.</p>
+                <p>На этом наша лекция подошла к концу.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="lecture-item searchable">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Лекция №3 «Общее положение о заключённых»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <p>Сейчас я проведу Вам лекцию на тему «Общее положение о заключённых».</p>
+                <p>Наша первостепенная задача — следить за заключёнными и их действиями. Необходимо регулярно обыскивать камеры на наличие запрещённых предметов: отмычек, пил, наркотиков и т.д.</p>
+                <p>Если заключённый начинает бунт или драку — сковать наручниками и отвести в камеру или карцер. Если бунт устроила группа — вызвать подмогу и успокоить заключённых, используя дубинки или электрошокеры, в крайнем случае отправить в карцер.</p>
+                <p>Камеры нужно часто открывать и выпускать заключённых на открытый воздух, водить в столовую, библиотеку, давать время для работы. Регулярно навещать заключённых в карцере.</p>
+                <p>На этом наша лекция подошла к концу.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="lecture-item searchable highlight-lecture">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Лекция №4 «Пост "Люк"»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <p>Сейчас я проведу Вам лекцию на тему «Пост "Люк"».</p>
+                <p>Сегодня разберём правила и порядок несения службы на посту «Люк». Этот объект стратегически важен для безопасности ИК, поэтому при выборе поста всегда отдавайте приоритет люку. Работа на объекте регламентирована приказом руководства УФСИН №1. Согласно ему:</p>
+                <p>— Территория, прилегающая к технологическому люку ИК, официально признана побегоопасным участком.</p>
+                <p>— Граница запретной зоны вокруг люка — не менее 25 метров в каждую сторону от технических границ.</p>
+                <p>— При заступлении на пост сотрудник обязан выбрать сектор обзора, полностью исключающий «мёртвые» зоны.</p>
+                <p>Осуждённым категорически запрещено приближаться к технологическому люку и пересекать границы 25-метровой запретной зоны. Если заметили заключённого ближе 25 метров — это прямое нарушение режимных требований. В такой ситуации вы вправе выдвинуть законное требование немедленно покинуть побегоопасную территорию. При неповиновении применяются меры согласно КоТП — статьи 5 и 5.1, в зависимости от характера нарушения.</p>
+                <p>На этом наша лекция подошла к концу.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="lecture-item searchable highlight-lecture">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Лекция №5 «Ряженый сотрудник на территории ИК»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <p>Сейчас я проведу вам лекцию на тему: «Ряженый сотрудник на территории ИК: признаки и порядок действий».</p>
+                <p>Нередко на территорию исправительной колонии проникают члены криминальных организаций в форме сотрудников ФСИН с целью организации побега или диверсии. Основные признаки, по которым можно отличить ряженого сотрудника:</p>
+                <p>1. Незаконные приказы покинуть ключевые посты. Например, человек в форме требует от вас срочно покинуть пост "люк" без веской причины или без приказа руководства.</p>
+                <p>2. Необоснованный интерес к люку. Как правило, ряженый сотрудник будет стоять на люке, либо бегать возле него без докладов в рацию о нахождении на посту.</p>
+                <p>3. Сотрудник в форме ОРН или ОРЛС в маске. Только оперуполномоченным ОСН «Берсерк» разрешено ношение маски.</p>
+                <p>4. Необоснованный интерес к заключенным. Посторонний в форме пытается вывести конкретного осужденного из камеры, пытается передать запрещенные предметы, не отгоняет заключенных от люка.</p>
+                <p>Порядок действий, если сотрудник даёт вам приказ покинуть пост "люк":</p>
+                <p>1. Попросите представиться и потребуйте служебное удостоверение, а также назвать основание, на котором вы обязаны выполнить приказ.</p>
+                <p>2. Если человек в маске, потребуйте приспустить маску, чтобы сверить его лицо с фотографией в удостоверении.</p>
+                <p>3. Задайте контрольные вопросы по руководству службы, чтобы проверить, действительно ли перед вами наш сотрудник:</p>
+                <p>— Кто действующий генерал-лейтенант УФСИН?</p>
+                <p>— Кто действующий начальник ОРН/ОРЛС/ОСН — в зависимости от отдела, в форму которого одет сотрудник?</p>
+                <p>Если человек отказывается показывать удостоверение, приспускать маску или не отвечает на контрольные вопросы — не выполняйте его приказы. Как подозреваемого в незаконном проникновении на охраняемый объект, задержите его до выяснения личности для передачи ФСБ, а при сомнениях в его статусе немедленно вызывайте в рацию ОСН «Берсерк» или руководство организации.</p>
+                <p>На этом наша лекция подошла к концу.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="lecture-item searchable">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Лекция №6 «Обыск в камерах»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <p>Сейчас я проведу Вам лекцию на тему «Обыск в камерах».</p>
+                <p>Обыск нужно проводить минимум 5 раз в день: заключённые могут получить посылку или сделать отмычку и спрятать её в камере. Обыскивать нужно тщательно.</p>
+                <p>При обыске выведите заключённых из камер или отправьте их заниматься своими делами. При выводе обязательно обыщите их, затем проверяйте камеру. Если нашли запрещённый предмет — сообщите старшим по званию и избавьтесь от предмета.</p>
+                <p>Заключённым, у которых нашли запрещённый предмет, нужно увеличить срок или отправить в карцер, если КоТП предусматривает такое наказание. Затем провести проверку камеры ещё раз.</p>
+                <p>На этом наша лекция подошла к концу.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="lecture-item searchable">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Лекция №7 «Как нужно вести себя в строю»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <p>Сейчас я проведу Вам лекцию на тему «Как нужно вести себя в строю».</p>
+                <p>Правила поведения в строю: разговаривать, выходить из строя, пользоваться телефоном и другими средствами связи, выкрикивать из строя и перебивать строго запрещено. Говорить разрешено только при наличии вопроса или просьбы выйти из строя.</p>
+                <p>Чтобы начать диалог в строю, получите разрешение у сотрудника, который руководит строем. Начинайте со слов «Разрешите обратиться» — только после одобрения задавайте вопрос или озвучивайте просьбу.</p>
+                <p>В строю запрещено доставать оружие, стрелять, нарушать строевую тишину. Правила регулирует восьмая глава Внутреннего устава.</p>
+                <p>На этом наша лекция подошла к концу.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="lecture-item searchable">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Лекция №8 «Служебный транспорт»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <p>Сейчас я проведу Вам лекцию на тему «Служебный транспорт».</p>
+                <p>Согласно 5 главе Внутреннего устава, каждому сотруднику строго запрещено:</p>
+                <p>— Использовать служебный транспорт в личных целях и менять его внешний вид.</p>
+                <p>— Использовать личный или арендованный транспорт в рабочее время.</p>
+                <p>— Бросать служебные авто где попало — после использования вернуть машину на парковку.</p>
+                <p>Согласно приказу руководства УФСИН №4, передвижение на личном транспорте по территории учреждения запрещено. Исключение — проезд на оборудованную стоянку или выезд за территорию с разрешения руководства.</p>
+                <p>Парковать любой транспорт нужно строго на парковке для служебных авто, по ПДД и не мешая другим машинам. Строго запрещено преграждать ворота и парковаться возле них. Оставлять транспорт у ворот на территорию с заключёнными можно только в крайних случаях, ненадолго и без нарушения ПДД.</p>
+                <p>На этом наша лекция подошла к концу.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="lecture-item searchable">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Лекция №9 «Личная безопасность сотрудников УФСИН»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <p>Сейчас я проведу Вам лекцию на тему «Личная безопасность сотрудников УФСИН».</p>
+                <p>Первое, о чём поговорим — служебное снаряжение. Для сотрудника ФСИН снаряжение — основа безопасности при несении службы. С его помощью можно усмирить буйного осуждённого, пресечь побег, отразить нападение или незаконное проникновение посторонних.</p>
+                <p>Согласно приказу руководства УФСИН №02 «О временном ограничении перемещения для сотрудников, прибывших для прохождения службы», сотрудникам без снаряжения строго запрещён вход на территорию ИК «Кресты», где находятся заключённые.</p>
+                <p>В утверждённый список обязательного служебного снаряжения входят:</p>
+                <p>— специальная дубинка;</p>
+                <p>— электрошокер марки «Тайзер»;</p>
+                <p>— бронежилет;</p>
+                <p>— АС «Вал»;</p>
+                <p>— АК-105М.</p>
+                <p>Заступая на службу, обязательно получайте и своевременно обновляйте этот комплект — от него напрямую зависит ваша жизнь и соблюдение актов управления.</p>
+                <p>На этом наша лекция подошла к концу.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="lecture-item searchable">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Лекция №10 «Адвокат на территории ИК»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <p>Сейчас я проведу Вам лекцию на тему «Адвокат на территории ИК».</p>
+                <p>Перед тем как пропустить адвоката на территорию колонии, учитывайте требования Приказа руководства УФСИН №09 «Об ограничении численности адвокатов в зависимости от количества заключённых». Согласно ему, на территории учреждения одновременно могут находиться:</p>
+                <p>— если заключённых меньше 10 человек — не более 2 адвокатов;</p>
+                <p>— если заключённых от 10 до 15 человек включительно — не более 3 адвокатов;</p>
+                <p>— если заключённых больше 15 человек — не более 4 адвокатов.</p>
+                <p>Если лимит превышен, пропуск регулируется в порядке очереди.</p>
+                <p>Далее, руководствуясь статьёй 14 ФЗ «О служебных и охраняемых территориях», перед допуском адвоката в красную зону выполните:</p>
+                <p>— потребуйте обозначить цель прибытия;</p>
+                <p>— проверьте документ, удостоверяющий полномочия (удостоверение);</p>
+                <p>— проведите досмотр личного транспорта адвоката, если он въезжает на территорию;</p>
+                <p>— проведите личный досмотр адвоката;</p>
+                <p>— выпишите пропуск и сопроводите адвоката в комнату для свиданий.</p>
+                <p>После этого рекомендуется оставаться рядом и контролировать действия, чтобы не допустить нарушений законодательства или попыток побега. При нарушении со стороны адвоката — задержите, зафиксируйте нарушение и сообщите его руководству для разбирательства.</p>
+                <p>На этом наша лекция подошла к концу.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <details class="lecture-item searchable">
+        <summary>
+          <span class="summary-left">
+            <span class="chevron">▶</span>
+            Материалы тренировок
+          </span>
+        </summary>
+
+        <div class="lecture-body">
+          <details class="lecture-item searchable">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Тренировка №1 «Физ. подготовка»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <div class="pretty-list">
+                  <div class="pretty-item"><span class="pretty-num">1</span><span class="pretty-text">Разминка — 153 позиция.</span></div>
+                  <div class="pretty-item"><span class="pretty-num">2</span><span class="pretty-text">Приседания. По команде 1 сотрудники приседают, по команде 2 — встают.</span></div>
+                  <div class="pretty-item"><span class="pretty-num">3</span><span class="pretty-text">Отжимания — 31 позиция.</span></div>
+                  <div class="pretty-item"><span class="pretty-num">4</span><span class="pretty-text">Бег по плацу.</span></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="lecture-item searchable">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Тренировка №2 «Строевая подготовка»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <div class="pretty-list">
+                  <div class="pretty-item orange"><span class="pretty-num">1</span><span class="pretty-text">ОРН, становись, ровняйсь, смирно!</span></div>
+                  <div class="pretty-item orange"><span class="pretty-num">2</span><span class="pretty-text">ОРН, вольно!</span></div>
+                  <div class="pretty-item orange"><span class="pretty-num">3</span><span class="pretty-text">ОРН, напра-ВО! Нале-ВО! Кру-ГОМ! Кру-ГОМ!</span></div>
+                  <div class="pretty-item orange"><span class="pretty-num">4</span><span class="pretty-text">ОРН, строевым шагом — МАРШ!</span></div>
+                  <div class="pretty-item orange"><span class="pretty-num">5</span><span class="pretty-text">ОРН, левое/правое плечо вперёд!</span></div>
+                  <div class="pretty-item orange"><span class="pretty-num">6</span><span class="pretty-text">ОРН, на месте раз-два!</span></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="lecture-item searchable">
+            <summary><span class="summary-left"><span class="chevron">▶</span>Тренировка №3 «Бег с препятствиями»</span></summary>
+            <div class="lecture-body">
+              <div class="card searchable">
+                <p>Вы расставляете на площадке конусы, заборы и блоки, после чего вызываете одного сотрудника для прохождения полосы либо запускаете весь состав по очереди. Цель — отработать навыки быстрого преодоления препятствий, чтобы бойцы не теряли темп и не спотыкались во время реальной погони.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+
+    <section id="psychotest">
+      <h2 class="section-title">Психологический тест</h2>
+
+      <details class="lecture-item searchable" open>
+        <summary>
+          <span class="summary-left">
+            <span class="chevron">▶</span>
+            Материалы психологического теста
+          </span>
+        </summary>
+
+        <div class="lecture-body">
+          <div class="card searchable">
+            <div class="stage-title">Вступительная часть</div>
+            <p>«Здравствуйте! Сейчас я проведу для вас индивидуальное психологическое тестирование, чтобы оценить ваше эмоциональное состояние и готовность соблюдать порядок в исправительной колонии.»</p>
+
+            <div class="stage-title">Основная часть</div>
+            <p>Спрашиваете у заключённого вопросы из списка ниже (не менее 5), оценивая адекватность, спокойствие и готовность к исправлению.</p>
+
+            <div class="stage-title">Вопросы психологического теста</div>
+            <div class="pretty-list">
+              <div class="pretty-item"><span class="pretty-num">1</span><span class="pretty-text">Считаете ли вы справедливым наказание, за которое попали в исправительное учреждение?</span></div>
+              <div class="pretty-item"><span class="pretty-num">2</span><span class="pretty-text">Как вы реагируете на законные требования и замечания сотрудников ФСИН?</span></div>
+              <div class="pretty-item"><span class="pretty-num">3</span><span class="pretty-text">Как вы относитесь к необходимости строго соблюдать распорядок дня и правила колонии?</span></div>
+              <div class="pretty-item"><span class="pretty-num">4</span><span class="pretty-text">Как вы поведёте себя, если во время обыска у вас изымут запрещённые предметы?</span></div>
+              <div class="pretty-item"><span class="pretty-num">5</span><span class="pretty-text">Какие действия вы предпримете, если в колонии объявят тревогу?</span></div>
+              <div class="pretty-item"><span class="pretty-num">6</span><span class="pretty-text">Что вы сделаете, если другой заключённый начнёт вас оскорблять или провоцировать на драку?</span></div>
+              <div class="pretty-item"><span class="pretty-num">7</span><span class="pretty-text">Как, по вашему мнению, лучше всего решать спорные ситуации между осуждёнными?</span></div>
+              <div class="pretty-item"><span class="pretty-num">8</span><span class="pretty-text">Если вы станете свидетелем нападения на сотрудника или другого заключённого, каковы ваши действия?</span></div>
+              <div class="pretty-item"><span class="pretty-num">9</span><span class="pretty-text">Легко ли вам сдерживать агрессию в напряжённых ситуациях (например, в очереди в столовой или на работе)?</span></div>
+              <div class="pretty-item"><span class="pretty-num">10</span><span class="pretty-text">Поддаётесь ли вы чужому влиянию, если вас будут подговаривать на побег или бунт?</span></div>
+              <div class="pretty-item"><span class="pretty-num">11</span><span class="pretty-text">Как вы относитесь к исправительным работам (на лесопилке, в цеху или по уборке территории)?</span></div>
+              <div class="pretty-item"><span class="pretty-num">12</span><span class="pretty-text">Готовы ли вы обратиться к сотрудникам за помощью, если почувствуете сильное эмоциональное напряжение или угрозу?</span></div>
+              <div class="pretty-item"><span class="pretty-num">13</span><span class="pretty-text">Как вы оцениваете своё текущее эмоциональное состояние по шкале от 1 до 10 и почему?</span></div>
+              <div class="pretty-item"><span class="pretty-num">14</span><span class="pretty-text">Какие цели вы ставите перед собой после освобождения из колонии?</span></div>
+            </div>
+
+            <div class="stage-title">Заключительная часть</div>
+            <p>«Благодарю за ответы. Соблюдайте установленный порядок и не нарушайте режим.»</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="interview">
+      <h2 class="section-title">Собеседование</h2>
+
+      <details class="lecture-item searchable" open>
+        <summary>
+          <span class="summary-left">
+            <span class="chevron">▶</span>
+            Материалы для проведения собеседования
+          </span>
+        </summary>
+
+        <div class="lecture-body">
+          <div class="card searchable">
+            <div class="stage-title">Требования к гражданам</div>
+            <div class="req-grid">
+              <div class="req-item"><span class="req-mark">✓</span><span>Проживание в Нижегородской области не менее 7 лет ((7 уровень персонажа))</span></div>
+              <div class="req-item"><span class="req-mark">✓</span><span>Наличие при себе паспорта, трудовой книжки, лицензий ((/pass с заполненными данными — дата и место рождения, <b>военный билет есть</b>, /mytk, /lic с категориями «B», «C», а также с лицензией на оружие))</span></div>
+              <div class="req-item"><span class="req-mark">✓</span><span>Возраст — 18 лет и более, высшее или среднее специальное образование</span></div>
+              <div class="req-item"><span class="req-mark">✓</span><span>Законопослушный гражданин ((75+ законопослушности))</span></div>
+              <div class="req-item"><span class="req-mark">✓</span><span>Отсутствие штрафов, не более одной судимости</span></div>
+            </div>
+
+            <div class="stage-title">Проведение собеседования</div>
+            <div class="pretty-list">
+              <div class="pretty-item orange">
+                <span class="pretty-num">1</span>
+                <span class="pretty-text"><b>Знакомство.</b> Представьтесь: «Инструктор ОРЛС лейтенант Иванов». Попросите представиться, рассказать о себе: «Как Вас зовут, сколько Вам лет, чем занимаетесь? Какое имеете образование и по какой специальности обучались?»</span>
+              </div>
+              <div class="pretty-item orange">
+                <span class="pretty-num">2</span>
+                <span class="pretty-text"><b>Мотивация.</b> 1. Спросите основные задачи организации. 2. Почему служба именно здесь и какие цели?</span>
+              </div>
+              <div class="pretty-item orange">
+                <span class="pretty-num">3</span>
+                <span class="pretty-text"><b>Проверка документов.</b> Попросите передать пакет документов: паспорт, лицензии, трудовую книжку.</span>
+              </div>
+              <div class="pretty-item orange">
+                <span class="pretty-num">4</span><span class="pretty-text"><b>Проверка знаний терминологии.</b> Попросите расшифровать термины: УМВД, ФСИН, ФСБ, ЕСС, УК, КоАП.</span>
+              </div>
+              <div class="pretty-item orange">
+                <span class="pretty-num">5</span>
+                <span class="pretty-text"><b>Псих. тест.</b> 1. Спросите: «Что Вы будете делать, если на Вас нападёт группа из пяти вооружённых лиц?» (PG). 2. Попросите повернуться спиной. *Начинаете что-то делать и спрашиваете, что Вы делаете. После чего в OOC чат пишите, чтобы человек повернулся* (MG).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    Автор сайта: <strong>Konstantin_Stark</strong> · ОРЛС ФСИН
+    <div class="credits">
+      <span class="credits-title">Отдельно спасибо:</span>
+      <span><b>Leonid_Droginov</b> — за помощь в разработке методических материалов</span>
+      <span><b>Danya_Loutaro</b> — за помощь в разработке кода</span>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const header = document.getElementById('topHeader');
+
+    searchInput.addEventListener('input', function () {
+      const query = this.value.toLowerCase().trim();
+
+      document.querySelectorAll('.searchable').forEach(item => {
+        const text = item.innerText.toLowerCase();
+        const match = !query || text.includes(query);
+        item.classList.toggle('hidden', !match);
+
+        if (item.tagName === 'DETAILS' && query.length > 1 && match) {
+          item.open = true;
+          let parent = item.parentElement;
+          while (parent) {
+            if (parent.tagName === 'DETAILS') parent.open = true;
+            parent = parent.parentElement;
+          }
+        }
+      });
+    });
+
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 120 && y > lastScroll) {
+        header.classList.add('hide');
+      } else {
+        header.classList.remove('hide');
+      }
+      lastScroll = y;
+    }, { passive: true });
+  </script>
+</body>
+</html>
